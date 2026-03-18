@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Statement — Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Remove this if external CDNs are disallowed -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- ===== Top Bar with Logos ===== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <!-- spaces in filenames are URL-encoded -->
+        <img class="brand__logo" src="../assets/AU%20Bank%20Logo.png" alt="AU Small Finance Bank logo">
+        <span class="brand__divider" aria-hidden="true"></span>
+        <img class="brand__logo brand__logo--cp" src="../assets/AS%20CredPro%20Logo.png" alt="AS CredPro logo">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Page Title + Content ===== -->
+  <main class="pagewrap">
+    <h1 class="pagetitle">
+      <span class="pagetitle__bar" aria-hidden="true"></span>
+      <span class="pagetitle__text">STOCK STATEMENT</span>
+      <small>(Home)</small>
+    </h1>
+
+    <section class="card">
+      <div class="card__head">
+        <a class="card__sectionlink" href="#" aria-label="Tasks list">Tasks <span>List</span></a>
+
+        <div class="sort">
+          <button class="sort__btn" id="sortBtn" aria-haspopup="menu" aria-expanded="false">
+            <img src="../assets/sortby.svg" alt="" class="sort__icon"> Sort By
+          </button>
+
+          <div class="sort__menu" id="sortMenu" role="menu" aria-labelledby="sortBtn">
+            <button role="menuitem" data-sort="date-asc">Due Date ↑</button>
+            <button role="menuitem" data-sort="date-desc">Due Date ↓</button>
+            <hr>
+            <button role="menuitem" data-sort="cndi-asc">CNDI A→Z</button>
+            <button role="menuitem" data-sort="cndi-desc">CNDI Z→A</button>
+            <hr>
+            <button role="menuitem" data-sort="status">Status</button>
+            <button role="menuitem" data-sort="from">Document From</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table class="table" aria-label="Tasks List">
+          <thead>
+            <tr>
+              <th class="col-sno">S. No.</th>
+              <th class="col-cndi">
+                CNDI ID and Due Date
+                <img src="../assets/sort.svg" alt="" class="thsort" aria-hidden="true">
+              </th>
+              <th class="col-status">Status</th>
+              <th class="col-from">Document Required from</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr data-cndi="CNDI-23134" data-date="2025-07-24" data-status="Pending" data-from="Customer">
+              <td class="td-sno">1.</td>
+              <td class="td-cndi">
+                <a href="#" class="cndi">CNDI-23134 <span class="muted">(Due on: 24-07-2025)</span></a>
+              </td>
+              <td class="td-status">
+                <span class="pill pill--pending">
+                  <img src="../assets/pending.svg" alt="" class="pill__icon"> Pending
+                </span>
+              </td>
+              <td class="td-from">Customer</td>
+            </tr>
+
+            <tr data-cndi="CNDI-23135" data-date="2025-07-24" data-status="Pending" data-from="Customer">
+              <td class="td-sno">2.</td>
+              <td class="td-cndi">
+                <a href="#" class="cndi">CNDI-23135 <span class="muted">(Due on: 24-07-2025)</span></a>
+              </td>
+              <td class="td-status">
+                <span class="pill pill--pending">
+                  <img src="../assets/pending.svg" alt="" class="pill__icon"> Pending
+                </span>
+              </td>
+              <td class="td-from">Customer</td>
+            </tr>
+
+            <tr data-cndi="CNDI-23136" data-date="2025-07-24" data-status="Pending" data-from="Customer">
+              <td class="td-sno">3.</td>
+              <td class="td-cndi">
+                <a href="#" class="cndi">CNDI-23136 <span class="muted">(Due on: 24-07-2025)</span></a>
+              </td>
+              <td class="td-status">
+                <span class="pill pill--pending">
+                  <img src="../assets/pending.svg" alt="" class="pill__icon"> Pending
+                </span>
+              </td>
+              <td class="td-from">Customer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="pagefooter">
+    <div class="pagefooter__inner">
+      <span>© <span id="yr"></span> - AICPL</span>
+      <span class="support">Support:</span>
+      <span class="login">Logged In: <a href="#">rm1 rm1</a></span>
+    </div>
+  </footer>
+
+  <!-- ===== Minimal JS for Sort By ===== -->
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const btn = document.getElementById('sortBtn');
+    const menu = document.getElementById('sortMenu');
+
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+      }
+    });
+
+    function toArray(tb){ return Array.from(tb.querySelectorAll('tr')); }
+    function render(tb, rows){ rows.forEach(r => tb.appendChild(r)); }
+
+    const tbody = document.getElementById('rows');
+    const collators = new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
+
+    menu.addEventListener('click', (e) => {
+      const el = e.target.closest('button[data-sort]');
+      if (!el) return;
+
+      const type = el.dataset.sort;
+      const rows = toArray(tbody);
+
+      if (type === 'date-asc' || type === 'date-desc') {
+        rows.sort((a,b) => a.dataset.date.localeCompare(b.dataset.date));
+        if (type.endsWith('desc')) rows.reverse();
+      } else if (type === 'cndi-asc' || type === 'cndi-desc') {
+        rows.sort((a,b) => collators.compare(a.dataset.cndi, b.dataset.cndi));
+        if (type.endsWith('desc')) rows.reverse();
+      } else if (type === 'status') {
+        rows.sort((a,b) => collators.compare(a.dataset.status, b.dataset.status));
+      } else if (type === 'from') {
+        rows.sort((a,b) => collators.compare(a.dataset.from, b.dataset.from));
+      }
+
+      render(tbody, rows);
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    });
+  </script>
+</body>
+</html>

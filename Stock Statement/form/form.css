@@ -1,0 +1,535 @@
+/* ===================== TOKENS / BASE ===================== */
+:root{
+    /* layout */
+    --container:1188px; --pad-x:22px;
+  
+    /* palette */
+    --blue-900:#2e3f8f;        /* top bar + primary */
+    --page-bg:#f4f6fb; --card:#fff; --ink:#2e3556; --muted:#7c86a3;
+    --title-blue:#263c8e; --accent:#2a66d4;
+  
+    /* borders & shadows */
+    --border:#e6eaf2; --underline:#e9edf7; --shadow:0 10px 24px rgba(34,53,145,.06);
+  
+    /* section bands */
+    --deep-blue:#273b8f; --peach:#ffe9d5; --sc-blue:#dce7ff; --db-purple:#e7defe; --od-purple:#e7defe;
+  
+    /* inputs */
+    --input-bg:#fff; --input-border:#cfd6e3; --input-ro:#f3f5fa;
+  
+    /* footer */
+    --footer-bg:#eef2f8; --footer-border:#dfe6f2;
+  }
+  
+  /* base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; display:flex; flex-direction:column;
+    background:var(--page-bg); color:var(--ink);
+    font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Helvetica Neue";
+    font-size:14px; line-height:1.55;
+  }
+  
+  /* ========= Top Bar ========= */
+  .topbar{background:var(--blue-900); color:#fff; flex:0 0 auto}
+  .topbar__inner{
+    max-width:var(--container); margin:0 auto; height:64px;
+    display:flex; align-items:center; padding:0 var(--pad-x);
+  }
+  .brand{display:flex; align-items:center; gap:14px}
+  .brand__logo{height:32px; width:auto; display:block; object-fit:contain; border-radius:6px}
+  .brand__logo--cp{height:30px}
+  .brand__divider{width:3px; height:32px; border-radius:3px; background:#64ace6; opacity:.9}
+  
+  /* ========= Page Wrap (global margins) ========= */
+  .pagewrap{max-width:var(--container); width:100%; margin:0 auto; padding:22px var(--pad-x) 20px; flex:1 0 auto}
+  
+  /* buttons (shared) */
+  .btn,.gs-btn{
+    appearance:none; border:1px solid var(--input-border);
+    border-radius:10px; padding:10px 16px; background:#fff; color:#243b8f;
+    font-weight:700; cursor:pointer;
+  }
+  .btn--primary,.gs-btn--primary{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 8px 18px rgba(42,102,212,.25)}
+  .btn--sm,.gs-btn--sm{padding:8px 12px}
+  
+  /* inputs (shared) */
+  .in,.gi-input,.gs-in{
+    width:100%; height:36px; padding:0 12px; border-radius:10px;
+    background:var(--input-bg); border:1px solid var(--input-border);
+    font:inherit; color:var(--ink);
+  }
+  .in:focus,.gi-input:focus,.gs-in:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(42,102,212,.14)}
+  .in.ro{background:var(--input-ro); color:#90a0b5; cursor:not-allowed}
+  
+  .req{color:#d12b31; font-weight:700}
+  
+  /* simple form helpers */
+  .field,.fld{display:flex; flex-direction:column; gap:6px}
+  .lab,.gs-lab,.field__sublabel{font-size:12px; color:var(--muted); font-weight:600}
+  .field__label{color:#273b8f; font-weight:700; font-size:13.5px; letter-spacing:.1px}
+  
+  /* ===================== GENERAL INFORMATION (gi-*) ===================== */
+  .gi-wrap{max-width:var(--container); margin:0 auto; padding:20px var(--pad-x)}
+  .gi-title{display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:700; font-size:18px}
+  .gi-title__bar{width:5px; height:22px; border-radius:6px; background:var(--accent)}
+  .gi-title__text{color:var(--title-blue); letter-spacing:.2px}
+  .gi-title small{color:#99a3bf; font-weight:600}
+  .gi-card{background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:16px}
+  .gi-row{display:grid; grid-template-columns:repeat(6,1fr); column-gap:22px; row-gap:10px}
+  .gi-row--top{padding-bottom:8px}
+  .gi-sep{height:1px; background:var(--underline); margin:8px 0 10px; border-radius:1px}
+  .gi-field{display:flex; flex-direction:column}
+  .gi-lab{font-size:11.5px; line-height:1; color:var(--muted); font-weight:600; margin-bottom:6px}
+  .gi-val{font-weight:600; color:#2f3a61; padding-bottom:6px}
+  .gi-span-2{grid-column:span 2}
+  
+  /* ===== Additional Information matrix (Sales/Purchase rows with 2 column headers) ===== */
+  .ai{display:grid; grid-template-columns:160px 1fr 1fr; column-gap:16px; row-gap:10px; align-items:center}
+  .ai__colhead{font-size:12px; line-height:1.25; color:var(--muted); font-weight:600; padding-left:2px}
+  .ai__rowlab{font-weight:700; color:var(--ink); padding:8px 0}
+  
+  /* ===================== FAC ACCORDION (fac-*) ===================== */
+  .fac-acc{background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:12px; margin:14px auto 0; max-width:var(--container)}
+  .facbar{height:42px; background:var(--deep-blue); color:#fff; border-radius:8px; display:flex; align-items:center; justify-content:space-between; padding:0 12px 0 14px}
+  .facbar__title{font-size:14px; font-weight:700; letter-spacing:.2px}
+  .facbar__toggle{appearance:none; border:0; background:#101b57; width:32px; height:32px; border-radius:999px; display:grid; place-items:center; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .facbar__icon{width:16px; height:16px}
+  .fac-note{margin:8px 6px 10px; font-size:12px; color:#e14d4d; font-weight:600}
+  .fac-body{padding:0 6px 10px}
+  
+  /* section frames */
+  .block{background:#fff; border:1px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden}
+  .block__title{height:30px; display:flex; align-items:center; padding:0 10px; font-weight:800; color:var(--ink); border-bottom:1px solid var(--border)}
+  .block--inv .block__title{background:var(--peach)}
+  .block--sc  .block__title{background:var(--sc-blue)}
+  .block--db  .block__title{background:var(--db-purple)}
+  .block--od  .block__title{background:var(--od-purple)}
+  
+  /* ================= Inventory: real TABLE ================= */
+  .invtable{width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; background:#fff}
+  .invtable col.items{width:28%}
+  .invtable col.c2{width:12%} .invtable col.c3{width:12%}
+  .invtable col.c4{width:16%} .invtable col.c5{width:16%} .invtable col.c6{width:16%}
+  .invtable thead th{background:#f7f9ff; color:#374265; font-weight:700; font-size:13px; text-align:left; padding:10px 12px; border-bottom:1px solid var(--border)}
+  .invtable tbody td{padding:10px 12px; border-top:1px solid var(--border); vertical-align:middle}
+  .invtable tbody tr:nth-child(even) td{background:#fafcff}
+  .invtable .itemcell{white-space:pre-wrap; line-height:1.35}
+  .invtable .in{height:34px}
+  .invtable .ro{background:var(--input-ro)}
+  .inv-total{display:grid; grid-template-columns:1fr 16%; gap:12px; align-items:center; padding:10px; border-top:1px solid var(--border); background:#f7f9ff}
+  .total-label{font-weight:700}
+  
+  /* ================= Sundry Creditors ================= */
+  .sc{padding:0 10px 14px}
+  .sc__row{
+    display:grid;
+    grid-template-columns: 1.55fr .95fr 1.55fr .95fr auto;  /* Purchase | NV | Other | NV | Total */
+    gap:14px; align-items:end;
+  }
+  .sc-total{display:flex; align-items:center; gap:10px; justify-self:end}
+  .sc-total__label{color:#273b8f; font-weight:800; white-space:nowrap; font-size:13px}
+  .sc-total .in{width:180px}
+  
+  /* ================= Debtors ================= */
+  .db{padding:0 10px 14px}
+  .db__note{margin:10px 0 6px}
+  .db__panels{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .dbcard{border:1px solid var(--border); background:#fff; border-radius:10px; padding:14px}
+  .dbcard__title{color:#273b8f; font-weight:800; margin-bottom:10px}
+  .dbcard__grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .db__total{margin-top:12px; display:grid; grid-template-columns:1fr auto; align-items:center}
+  .db__total .in{width:220px}
+  
+  /* ================= Other Details (one input per heading) ================= */
+  .od{padding:0 10px 14px}
+  .od__grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+  .od-item{border:1px solid var(--border); background:#fff; border-radius:10px; padding:12px}
+  .od-item__title{color:#273b8f; font-weight:800; font-size:13.5px; margin-bottom:8px}
+  .field__sublabel{font-size:11px}
+  
+  /* ===================== GENERAL SECTION (gs-*) ===================== */
+  .gs.card{background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:14px; margin-top:14px}
+  .gs__title{margin:2px 4px 10px; font-size:16px; font-weight:700; color:var(--ink)}
+  .gs__subtitle{margin:0 0 8px; font-size:14px; font-weight:700; color:var(--ink)}
+  .gs__panel{border:1px dashed var(--border); border-radius:12px; padding:12px; margin-bottom:12px}
+  .gs__grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .gs__mt8{margin-top:8px}
+  
+  /* bank limits row */
+  .gs-banklist{display:grid; gap:10px}
+  .gs-bankrow{display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end}
+  .gs-rowactions{display:flex; gap:8px}
+  .gs-ic{appearance:none; border:1px solid var(--border); background:#fff; width:34px; height:34px; border-radius:8px; display:grid; place-items:center; cursor:pointer}
+  .gs-ic img{width:16px; height:16px}
+  .gs-ic--danger{border-color:#f1caca; background:#fff5f5}
+  
+  /* Undertaking: visible blue radio + paragraph */
+  .gs-affirm{display:flex; align-items:flex-start; gap:12px}
+  .gs-affirm input[type="radio"]{appearance:auto; opacity:1; position:static; width:18px; height:18px; margin-top:3px; accent-color:var(--accent)}
+  .gs-affirm__text{color:var(--ink); line-height:1.6}
+  
+  /* Uploads */
+  .gs-hintlabel{font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px}
+  .gs-upload{display:grid; grid-template-columns:320px 1fr; gap:18px; align-items:start}
+  .gs-upl{border:2px dashed #cbd5e1; border-radius:12px; height:56px; display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; cursor:pointer; box-shadow:0 2px 8px rgba(27,31,59,.06)}
+  .gs-upl__icon{width:18px; height:18px}
+  .gs-upl__text{font-weight:600; color:var(--ink)}
+  .gs-hint{display:block; margin-top:6px; color:#98a2b3; font-size:12px}
+  .gs-filelist{display:grid; gap:10px}
+  .gs-filecard{position:relative; border:1px solid var(--border); border-radius:10px; background:#fff; padding:10px 48px 10px 12px}
+  .gs-filecard__name{font-weight:600; color:var(--ink)}
+  .gs-filecard__meta{font-size:12px; color:#98a2b3; margin-top:2px}
+  .gs-filecard__actions{position:absolute; right:8px; top:8px; display:flex; gap:6px}
+  .gs-filecard__actions .gs-ic{width:30px; height:30px}
+  .gs-save{display:flex; justify-content:center; padding-top:6px}
+  
+  /* ===================== FINAL ACTION BAR + FOOTER ===================== */
+  .finalbar{padding:12px 0 24px}
+  .finalbar__inner{max-width:var(--container); margin:0 auto; padding:0 var(--pad-x); display:flex; align-items:center; justify-content:space-between}
+  .finalbtn{min-width:112px; height:38px; padding:0 18px; border-radius:10px; font:600 13.5px/38px "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Helvetica Neue"; letter-spacing:.2px; cursor:pointer; transition:filter .15s ease; border:2px solid var(--deep-blue)}
+  .finalbtn--outline{background:#fff; color:var(--deep-blue); box-shadow:0 2px 6px rgba(25,35,90,.06)}
+  .finalbtn--primary{background:var(--deep-blue); color:#fff; border-color:var(--deep-blue); box-shadow:0 10px 22px rgba(32,50,130,.22)}
+  .finalbtn:hover{filter:brightness(.97)}
+  .footerbar{background:var(--footer-bg); border-top:1px solid var(--footer-border); color:var(--muted); font:500 12.5px/1 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Helvetica Neue"; flex:0 0 auto}
+  .footerbar__inner{max-width:var(--container); margin:0 auto; padding:0 var(--pad-x); height:32px; display:flex; align-items:center; justify-content:space-between}
+  .footerbar .support{color:#ff2d2d; font-weight:600}
+  .footerbar .login a{color:#5f78ff; text-decoration:none}
+  .footerbar .login a:hover{text-decoration:underline}
+  
+  /* ===================== Utilities ===================== */
+  .grid-12{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; align-items:end}
+  .col-1{grid-column:span 1}.col-2{span:2}.col-3{span:3}.col-4{span:4}.col-5{span:5}.col-6{span:6}
+  .col-7{span:7}.col-8{span:8}.col-9{span:9}.col-10{span:10}.col-11{span:11}.col-12{span:12}
+  
+  /* ===================== Responsive ===================== */
+  @media (max-width:1100px){
+    .gi-row{grid-template-columns:repeat(3,1fr)}
+    .gi-span-2{grid-column:span 3}
+  }
+  @media (max-width:1024px){
+    .sc__row{grid-template-columns:1fr 1fr; grid-auto-rows:auto}
+    .sc-total{justify-self:start; margin-top:6px}
+    .db__panels{grid-template-columns:1fr}
+    .db__total{grid-template-columns:1fr}
+    .od__grid{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .ai{grid-template-columns:1fr}
+    .ai__colhead{margin-top:6px}
+    .ai__rowlab{margin-top:8px}
+  }
+  @media (max-width:960px){
+    .gs__grid2{grid-template-columns:1fr}
+    .gs-bankrow{grid-template-columns:1fr 1fr auto}
+    .gs-upload{grid-template-columns:1fr}
+  }
+  
+  /* INVENTORY refinements */
+.invtable thead th{background:#f7f9ff;color:#374265;font-weight:700;font-size:13px;text-align:left;padding:12px;border-bottom:1px solid var(--border)}
+.invtable tbody td{padding:12px;border-top:1px solid var(--border);vertical-align:middle}
+.invtable tbody tr:nth-child(even) td{background:#fafcff}
+.invtable tbody tr:hover td{background:#f2f6ff}               /* subtle hover */
+.invtable .in{height:36px;border-radius:10px}
+.invtable .in::placeholder,
+.inv-total .in::placeholder{font-size:12px;color:#9aa5bd}     /* smaller placeholders */
+
+/* TOTAL row: label sits next to the input and the input matches Net Value column width */
+.inv-total{
+  display:grid;
+  grid-template-columns: 1fr 16%;  /* 16% = Net Value col width */
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  background:#f7f9ff;
+  border-top:1px solid var(--border);
+}
+.inv-total .total-label{
+  justify-self:end;               /* pushes label near the input */
+  margin-right:6px;
+  color:#273b8f;
+  font-weight:800;
+}
+.inv-total .in{width:100%}        /* fills the 16% column */
+/* =================== Sundry Creditors (final polish) =================== */
+/* Blue section header should span the card edge-to-edge */
+.sc{ padding:0 0 12px; }
+.sc .block__title{
+  margin:0;                     /* remove extra gap above the blue strip */
+  border-radius:10px 10px 0 0;  /* keep rounded card corners */
+  padding:8px 16px;             /* a bit more breathing room */
+}
+
+/* Row layout:  label | value | label | value | TOTAL  */
+.sc__row{
+  display:grid;
+  grid-template-columns:
+    max-content              /* Purchase Under LC */
+    minmax(160px, 220px)     /* PU-LC value */
+    max-content              /* Other trade creditors */
+    minmax(160px, 220px)     /* Other value */
+    minmax(240px, 320px);    /* TOTAL (wider) */
+  column-gap:12px;           /* tighter gap so label–input feel connected */
+  align-items:center;        /* ⇦ true middle alignment for every cell */
+  padding:12px 16px;
+  min-height:64px;
+}
+
+/* Generic field block */
+.sc .field{ display:flex; flex-direction:column; gap:6px; margin:0; }
+
+/* Blue labels (Purchase under LC / Other trade creditors / TOTAL label) */
+.sc .field__label{
+  color:#273b8f;
+  font-weight:700;
+  font-size:13.5px;
+  line-height:1.2;
+  margin:0;
+}
+
+/* The compact caption above the two Net Value inputs */
+.sc .field:has(input) .field__label{
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.1px;
+  padding-left:2px;           /* subtle optical alignment */
+}
+
+/* Fallback where :has() isn't supported */
+@supports not (selector(:has(*))){
+  .sc__row > .field:nth-child(2) .field__label,
+  .sc__row > .field:nth-child(4) .field__label{
+    font-size:13.5px; font-weight:700; letter-spacing:.1px; padding-left:2px;
+  }
+}
+
+/* Inputs */
+.sc .in{
+  width:100%;
+  height:36px;
+  padding:0 12px;
+  border:1px solid var(--input-border);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--ink);
+}
+.sc .in.ro{ background:var(--input-ro); color:#90a0b5; cursor:not-allowed; }
+.sc .in::placeholder{ font-size:12px; color:#98a2b3; }
+.sc .in:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* TOTAL block (label + readonly box) */
+.sc-total{
+  display:flex; align-items:center; gap:10px; justify-self:end;
+}
+.sc-total__label{
+  color:#273b8f; font-weight:800; white-space:nowrap; font-size:13.5px;
+}
+.sc-total .in{ width:100%; height:36px; }
+
+/* Subtle divider under the row */
+.sc::after{
+  content:""; display:block; height:1px; background:var(--border);
+  margin:10px 16px 0; border-radius:1px;
+}
+
+/* --------- Responsive behavior --------- */
+@media (max-width:1100px){
+  /* two-column stack: (label,value) x2, then TOTAL */
+  .sc__row{ grid-template-columns: 1fr 1fr; }
+  .sc__row > .sc-total{ grid-column:1/-1; justify-self:start; margin-top:6px; }
+}
+@media (max-width:680px){
+  /* single column for small screens */
+  .sc__row{ grid-template-columns:1fr; }
+}
+
+
+/* ======================= D E B T O R S ======================= */
+/* Make header strip span the card; tighten section padding */
+.db{ padding:0 0 14px; }
+.db .block__title{ margin:0; }
+
+/* Small blue note line “Net Value (INR) *” */
+.db__note{ padding:12px 16px 0; }
+.db__note .field__label{
+  color:#273b8f; font-weight:800; font-size:13.5px; letter-spacing:.1px;
+}
+
+/* Two panels: DOMESTIC | EXPORT */
+.db__panels{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding:12px 16px;
+  align-items:stretch;
+}
+
+/* Card look for each panel */
+.dbcard{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:12px;
+  padding:14px;
+}
+.dbcard__title{
+  color:#273b8f; font-weight:800; margin:0 0 10px;
+}
+
+/* Inside each card: 1. Ageing | 2. Ageing */
+.dbcard__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;   /* inputs line up perfectly */
+  gap:12px;
+  align-items:end;                 /* center label+input vertically */
+}
+.dbcard .field__label{
+  color:#273b8f; font-weight:700; font-size:13.5px; line-height:1.2;
+}
+
+/* Inputs in Debtors */
+.db .in{
+  height:36px; padding:0 12px; border-radius:10px;
+  border:1px solid var(--input-border); background:#fff; color:var(--ink);
+}
+.db .in::placeholder{ font-size:12px; color:#98a2b3; }
+.db .in:focus{
+  outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* TOTAL DEBTORS row (right-aligned with a comfortable width) */
+.db__total{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:8px 16px 0;
+}
+.db__total .sc-total__label{ color:#273b8f; font-weight:800; }
+.db__total .in{ width:280px; height:36px; } /* same visual scale as others */
+
+/* Responsive */
+@media (max-width:1024px){
+  .db__panels{ grid-template-columns:1fr; }
+  .db__total{ grid-template-columns:1fr; }
+  .db__total .in{ width:100%; }
+}
+
+/* =================== O T H E R   D E T A I L S =================== */
+.od{ padding:0 0 14px; }
+.od .block__title{ margin:0; }
+
+/* Two tidy tiles: Bills Discounted | Group Entity Debtors */
+.od__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding:12px 16px;
+  align-items:start;
+}
+.od-item{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+}
+.od-item__title{
+  color:#273b8f; font-weight:800; font-size:14px; margin:0 0 8px;
+}
+
+/* Small sublabel above the input (“Net Value (INR)”) */
+.field__sublabel{
+  color:var(--muted); font-weight:600; font-size:11px; margin-bottom:6px;
+}
+
+/* Inputs in Other Details */
+.od .in{
+  height:36px; padding:0 12px; border-radius:10px;
+  border:1px solid var(--input-border); background:#fff; color:var(--ink);
+}
+.od .in::placeholder{ font-size:12px; color:#98a2b3; }
+.od .in.ro{ background:var(--input-ro); color:#90a0b5; }
+
+/* Responsive */
+@media (max-width:900px){
+  .od__grid{ grid-template-columns:1fr; }
+}
+
+
+/* ==================== General Section – visual separation ==================== */
+/* Elevate & tint the whole card so it stands apart from the accordion */
+.gs.card{
+    position:relative;
+    background:#fcfdff;                    /* faint blue tint */
+    border:1px solid #dfe6ff;              /* bluish border */
+    border-radius:14px;
+    padding:18px;                          /* slightly more breathing room */
+    box-shadow:
+      0 8px 22px rgba(42,102,212,.08),     /* soft outer */
+      inset 0 1px 0 rgba(255,255,255,.9);  /* crisp inner top */
+    margin-bottom:20px;                    /* gap before accordion */
+  }
+  
+  /* A subtle “shelf” shadow under the card to detach it from what follows */
+  .gs.card::after{
+    content:"";
+    position:absolute; left:12px; right:12px; bottom:-10px; height:10px;
+    border-radius:0 0 12px 12px;
+    background:radial-gradient(75% 14px at 50% 0, rgba(35,54,130,.10), transparent 70%);
+    pointer-events:none;
+  }
+  
+  /* Ribbon-style title so the header reads as part of this card */
+  .gs__title{
+    display:flex; align-items:center; gap:8px;
+    width:max-content;
+    margin:-2px 0 12px;
+    padding:6px 10px;
+    color:#1f2f7a;
+    background:linear-gradient(180deg,#eef3ff,#f8faff);
+    border:1px solid #dee7ff;
+    border-radius:8px;
+    font-weight:800;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .gs__title::before{
+    content:""; width:6px; height:18px; border-radius:4px; background:var(--accent);
+  }
+  
+  /* Panels inside General Section: crisper dashed border & soft fill */
+  .gs__panel{
+    border:1px dashed #d7def0;
+    background:#fff;
+    border-radius:12px;
+  }
+  
+  /* Undertaking: add a left accent rail when present */
+  @supports (selector(:has(*))){
+    .gs__panel:has(.gs-affirm){
+      background:#f9fbff;
+      border:1px solid #e3e9fb;
+      border-left:4px solid #5a78ff;
+    }
+  }
+  /* Safe fallback if :has() isn’t supported – still looks good */
+  .gs-affirm{margin-top:2px}
+  
+  /* Upload area – brighter drop zone and balanced spacing */
+  .gs-upload{ grid-template-columns: 340px 1fr }
+  .gs-upl{
+    background:#fbfdff;
+    border-color:#cfdaf5;
+  }
+  .gs-filecard{ background:#fff }
+  
+  /* Make the small sub-heads in this section a touch stronger */
+  .gs__subtitle{ color:#243b8f; font-weight:800 }
+  
+  /* Extra spacing above the accordion so it never feels attached */
+  .fac-acc{ margin-top:22px }
+  

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Statement — Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="form.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <img class="brand__logo" src="../assets/AU%20Bank%20Logo.png" alt="AU Small Finance Bank">
+        <span class="brand__divider" aria-hidden="true"></span>
+        <img class="brand__logo brand__logo--cp" src="../assets/AS%20CredPro%20Logo.png" alt="AS CredPro">
+      </div>
+    </div>
+  </header>
+
+  <!-- Page content wrapper (adds margins) -->
+  <div class="pagewrap">
+
+    <!-- ===== Title + General Information ===== -->
+    <main class="gi-wrap">
+      <h1 class="gi-title">
+        <span class="gi-title__bar" aria-hidden="true"></span>
+        <span class="gi-title__text">STOCK STATEMENT</span>
+        <small>(General Information)</small>
+      </h1>
+
+      <section class="gi-card">
+        <!-- Row 1 -->
+        <div class="gi-row gi-row--top">
+          <div class="gi-field">
+            <span class="gi-lab">CTPT - ID</span>
+            <span class="gi-val">CTPT - 4532</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">Customer Name</span>
+            <span class="gi-val">RK Enterprises</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">Cust - ID</span>
+            <span class="gi-val">APP - 6754</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">A/c Number</span>
+            <span class="gi-val">6352793851853</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">Original Due Date</span>
+            <span class="gi-val">24 - 07 - 2025</span>
+          </div>
+        </div>
+
+        <div class="gi-sep" aria-hidden="true"></div>
+
+        <!-- Row 2 -->
+        <div class="gi-row">
+          <div class="gi-field">
+            <span class="gi-lab">Month</span>
+            <span class="gi-val">November</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">Year</span>
+            <span class="gi-val">2024 - 25</span>
+          </div>
+          <div class="gi-field">
+            <span class="gi-lab">CNDI - ID</span>
+            <span class="gi-val">CNDI - 67547</span>
+          </div>
+
+          <label class="gi-field gi-field--input gi-span-2">
+            <span class="gi-lab">Stock Location:</span>
+            <input class="gi-input" placeholder="Enter Location" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FAC – 1234 (OPEN ACCORDION) ===== -->
+    <section class="fac-acc open" id="fac-1234">
+      <header class="facbar">
+        <h2 class="facbar__title">FAC– 1234 (Facility Name)</h2>
+        <button class="facbar__toggle" type="button" aria-expanded="true" aria-controls="fac-1234-body">
+          <img src="../assets/minus-accordian.svg" alt="Collapse" class="facbar__icon">
+        </button>
+      </header>
+
+      <p class="fac-note"><span class="req">*</span> All fields are mandatory</p>
+
+      <div class="fac-body" id="fac-1234-body">
+
+        <!-- ===================== INVENTORY ===================== -->
+        <section class="block block--inv">
+          <div class="block__title">Stock Statement – Inventory</div>
+
+          <table class="invtable" aria-label="Inventory">
+            <colgroup>
+              <col class="items"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>ITEMS</th>
+                <th>No. of Unit</th>
+                <th>Per Unit Cost (INR)</th>
+                <th>Gross Value <span class="req">*</span></th>
+                <th>Value of Obsolete Stocks <span class="req">*</span></th>
+                <th>Net Value (INR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="itemcell">1. Raw Materials Indigenous</td>
+                <td><input class="in" value="3400" placeholder="Enter Units"></td>
+                <td><input class="in" value="1200" placeholder="Enter Cost"></td>
+                <td><input class="in" value="3256300" placeholder="Enter Value"></td>
+                <td><input class="in" value="234500" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly value="6432000" placeholder="Auto-calculated"></td>
+              </tr>
+
+              <tr>
+                <td class="itemcell">2. Raw Materials Imported</td>
+                <td><input class="in" placeholder="Enter Units"></td>
+                <td><input class="in" placeholder="Enter Cost"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly placeholder="Auto-calculated"></td>
+              </tr>
+
+              <tr>
+                <td class="itemcell">3. Raw Materials Received Under LC</td>
+                <td><input class="in" placeholder="Enter Units"></td>
+                <td><input class="in" placeholder="Enter Cost"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly placeholder="Auto-calculated"></td>
+              </tr>
+
+              <tr>
+                <td class="itemcell">4. Work in progress</td>
+                <td><input class="in" placeholder="Enter Units"></td>
+                <td><input class="in" placeholder="Enter Cost"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly placeholder="Auto-calculated"></td>
+              </tr>
+
+              <tr>
+                <td class="itemcell">5. Finished Goods</td>
+                <td><input class="in" placeholder="Enter Units"></td>
+                <td><input class="in" placeholder="Enter Cost"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly placeholder="Auto-calculated"></td>
+              </tr>
+
+              <tr>
+                <td class="itemcell">6. Consumable Stores/ Spares</td>
+                <td><input class="in" placeholder="Enter Units"></td>
+                <td><input class="in" placeholder="Enter Cost"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in" placeholder="Enter Value"></td>
+                <td><input class="in ro" readonly placeholder="Auto-calculated"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="inv-total">
+            <span class="total-label">TOTAL INVENTORY:</span>
+            <input class="in ro" readonly placeholder="Auto-calculated">
+          </div>
+        </section>
+
+        <!-- ============================ SUNDRY CREDITORS ============================ -->
+        <section class="block block--sc sc">
+          <div class="block__title">Sundry Creditors</div>
+
+          <div class="sc__row">
+            <label class="field">
+              <span class="field__label">Purchase Under LC</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Net Value (INR) <span class="req">*</span></span>
+              <input class="in" value="6432000" placeholder="Enter Value">
+            </label>
+
+            <label class="field">
+              <span class="field__label">Other trade creditors</span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Net Value (INR) <span class="req">*</span></span>
+              <input class="in" value="6432000" placeholder="Enter Value">
+            </label>
+
+            <div class="sc-total">
+              <span class="sc-total__label">TOTAL SUNDRY CREDITORS:</span>
+              <input class="in ro" readonly placeholder="Auto-calculated">
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ DEBTORS ============================ -->
+        <section class="block block--db db">
+          <div class="block__title">Debtors</div>
+
+          <div class="db__note">
+            <span class="field__label">Net Value (INR) <span class="req">*</span></span>
+          </div>
+
+          <div class="db__panels">
+            <!-- DOMESTIC -->
+            <div class="dbcard">
+              <div class="dbcard__title">DOMESTIC</div>
+              <div class="dbcard__grid">
+                <label class="field">
+                  <span class="field__label">1. Ageing</span>
+                  <input class="in" placeholder="Enter Value">
+                </label>
+                <label class="field">
+                  <span class="field__label">2. Ageing</span>
+                  <input class="in" placeholder="Enter Value">
+                </label>
+              </div>
+            </div>
+
+            <!-- EXPORT -->
+            <div class="dbcard">
+              <div class="dbcard__title">EXPORT</div>
+              <div class="dbcard__grid">
+                <label class="field">
+                  <span class="field__label">1. Ageing</span>
+                  <input class="in" placeholder="Enter Value">
+                </label>
+                <label class="field">
+                  <span class="field__label">2. Ageing</span>
+                  <input class="in" placeholder="Enter Value">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="db__total">
+            <span class="sc-total__label">TOTAL DEBTORS:</span>
+            <input class="in ro" readonly placeholder="Auto-calculated">
+          </div>
+        </section>
+
+        <!-- ============================ OTHER DETAILS ============================ -->
+        <section class="block block--od od">
+          <div class="block__title">Other Details</div>
+
+          <div class="od__grid">
+            <label class="field">
+              <span class="field__label">BILLS ALREADY DISCOUNTED WITH BANKS:</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Net Value (INR)</span>
+              <input class="in" placeholder="Enter Value">
+            </label>
+
+            <label class="field">
+              <span class="field__label">GROUP ENTITY DEBTORS:</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Net Value (INR)</span>
+              <input class="in ro" readonly value="6432000" placeholder="Auto-calculated">
+            </label>
+          </div>
+        </section>
+
+        <div class="fac-actions">
+          <button class="btn btn--primary" type="button">SAVE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== General Section ===== -->
+    <section class="gs card" id="general-section">
+      <h3 class="gs__title">General Section</h3>
+
+      <div class="gs__panel">
+        <h4 class="gs__subtitle">Additional Information</h4>
+
+        <div class="ai">
+          <!-- header row -->
+          <div class="ai__blank"></div>
+          <div class="ai__colhead">
+            For the Month/Quarter for which stock statement submitted (in Rs.) <span class="gs-req">*</span>
+          </div>
+          <div class="ai__colhead">
+            Cumulative figure during the current FY (in Rs.) <span class="gs-req">*</span>
+          </div>
+
+          <!-- row 1: Sales -->
+          <div class="ai__rowlab">1. Sales</div>
+          <input class="gs-in" placeholder="Enter Value" />
+          <input class="gs-in" placeholder="Enter Value" />
+
+          <!-- row 2: Purchase -->
+          <div class="ai__rowlab">2. Purchase</div>
+          <input class="gs-in" placeholder="Enter Value" />
+          <input class="gs-in" placeholder="Enter Value" />
+        </div>
+      </div>
+
+      <!-- ==================== WORKING CAPITAL LIMITS ==================== -->
+      <div class="gs__panel" id="bank-limits">
+        <h4 class="gs__subtitle">Total fund based working capital limits across banks:</h4>
+
+        <div class="gs-banklist" id="bankList">
+          <!-- 1st row -->
+          <div class="gs-bankrow">
+            <label class="gs-fld">
+              <span class="gs-lab">Name of the Bank <span class="gs-req">*</span></span>
+              <input class="gs-in" placeholder="Enter Name">
+            </label>
+
+            <label class="gs-fld">
+              <span class="gs-lab">Limit Sanctioned (in Rs.) <span class="gs-req">*</span></span>
+              <input class="gs-in" placeholder="Enter Amount">
+            </label>
+
+            <div class="gs-rowactions" aria-label="Row actions">
+              <button type="button" class="gs-ic" title="Edit" data-edit>
+                <img src="../assets/edit.svg" alt="Edit">
+            </button>
+              <button type="button" class="gs-ic gs-ic--danger" title="Delete" data-delete>
+                <img src="../assets/trash.svg" alt="Delete">
+            </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="gs-btn gs-btn--primary gs__mt8" id="addBankRow">Add New</button>
+      </div>
+
+      <!-- ========================== UNDERTAKING ========================== -->
+      <div class="gs__panel" id="undertaking">
+        <h4 class="gs__subtitle">UNDERTAKING <span class="gs-req">*</span></h4>
+
+        <label class="gs-affirm">
+          <input type="radio" name="undertakingAgree" required>
+          <span class="gs-affirm__control" aria-hidden="true"></span>
+          <span class="gs-affirm__text">
+            We hereby declare that the quality, quantity and rates of the stocks noted above and hypothecated / pledged to the Bank are true and are either our own absolute property or that we have such an interest in the same as to entitle us to hypothecate / pledge the same to the Bank to the full extent of the Bank’s advance to us against these stocks, and that these stocks are not subject to any lien, claim or charges of any sort; on the strength of this declaration only the advance has been sanctioned to us. In order to verify the above statement, the Bank is at liberty to get all the stocks weighed and valued at any time at our expenses and we agree to accept as conclusive proof the result certified by a duly authorised officer / representative of the Bank. We declare that we are utilising the funds within the overall Drawing Power available (calculated based on Stocks &amp; Book Debts Statement) for the period submitted, and that working capital utilisation from the entire banking system (all banks including your bank) will not exceed Drawing Power as per Stock Statement submitted to you.
+          </span>
+        </label>
+      </div>
+
+      <!-- ========================= UPLOAD DOCUMENTS ====================== -->
+      <div class="gs__panel" id="uploads">
+        <h4 class="gs__subtitle">Upload Documents</h4>
+
+        <div class="gs-upload">
+          <!-- Drop / select zone (left) -->
+          <div>
+            <div class="gs-upl" id="dropZone">
+                <img class="gs-upl__icon" src="../assets/upload.svg" alt="Upload" />
+              <span class="gs-upl__text">Upload / Select file</span>
+              <input id="fileInput" type="file" accept="application/pdf" multiple hidden>
+            </div>
+            <small class="gs-hint">Formats: .pdf, png, jpeg, doc, docx, xls</small>
+          </div>
+
+          <!-- File list (right) -->
+          <div id="fileList" class="gs-filelist" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Save (page-level) -->
+      <div class="gs-save">
+        <button class="gs-btn gs-btn--primary" type="button">SAVE</button>
+      </div>
+    </section>
+
+    <!-- Final page buttons -->
+    <section class="finalbar">
+      <div class="finalbar__inner">
+        <button type="button" class="finalbtn finalbtn--outline">BACK</button>
+        <button type="button" class="finalbtn finalbtn--primary">SUBMIT</button>
+      </div>
+    </section>
+
+  </div><!-- /pagewrap -->
+
+  <!-- Footer -->
+  <footer class="footerbar">
+    <div class="footerbar__inner">
+      <span>© 2025 – AICPL</span>
+      <span class="support">Support:</span>
+      <span class="login">Logged In: <a href="#">rm1 rm1</a></span>
+    </div>
+  </footer>
+
+  <!-- ========== Single, consolidated script ========== -->
+  <script>
+  (function () {
+    /* ---------- Accordion toggle ---------- */
+    document.querySelectorAll('.facbar__toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const acc  = btn.closest('.fac-acc');
+        const body = acc.querySelector('.fac-body');
+        const img  = btn.querySelector('img');
+        const open = acc.classList.toggle('open');
+        body.style.display = open ? 'block' : 'none';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        img.src = open ? '../assets/minus-accordian.svg' : '../assets/plus-accordian.svg';
+        img.alt = open ? 'Collapse' : 'Expand';
+      });
+    });
+
+    /* ---------- Bank limits: add / edit / delete (delegated) ---------- */
+    const bankList   = document.getElementById('bankList');
+    const addBankBtn = document.getElementById('addBankRow');
+
+    addBankBtn.addEventListener('click', () => {
+      const tpl = bankList.querySelector('.gs-bankrow');
+      const row = tpl.cloneNode(true);
+      row.querySelectorAll('input').forEach(i => { i.value = ''; i.disabled = false; });
+      bankList.appendChild(row);
+    });
+
+    bankList.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit]');
+      const delBtn  = e.target.closest('[data-delete]');
+      if (!editBtn && !delBtn) return;
+
+      const row = (editBtn || delBtn).closest('.gs-bankrow');
+
+      if (editBtn) {
+        const inputs = row.querySelectorAll('input');
+        const enable = Array.from(inputs)[0].disabled;     // toggle state
+        inputs.forEach(i => i.disabled = !enable ? true : false);
+        // If currently enabled -> disable on click; if disabled -> enable.
+        inputs.forEach(i => i.disabled = !Array.from(inputs)[0].disabled);
+      }
+
+      if (delBtn) {
+        if (bankList.children.length > 1) row.remove();
+      }
+    });
+
+    /* ---------- Uploads: select, DnD, preview, delete ---------- */
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+
+    function addFileCard(file) {
+      // Accept PDFs only (matches input's accept)
+      if (file.type && file.type !== 'application/pdf') return;
+      const url = URL.createObjectURL(file);
+      const card = document.createElement('div');
+      card.className = 'gs-filecard';
+      card.innerHTML = `
+        <div class="gs-filecard__name">${file.name}</div>
+        <div class="gs-filecard__meta">Uploaded on ${new Date().toLocaleDateString()}</div>
+        <div class="gs-filecard__actions">
+          <button type="button" class="gs-ic" data-preview title="Preview">
+              <img src="../assets/eye.svg" alt="View">
+          </button>
+          <button type="button" class="gs-ic gs-ic--danger" data-remove title="Delete">
+              <img src="../assets/trash.svg" alt="Delete">
+          </button>
+        </div>`;
+      card.querySelector('[data-preview]').addEventListener('click', () => window.open(url, '_blank'));
+      card.querySelector('[data-remove]').addEventListener('click', () => { URL.revokeObjectURL(url); card.remove(); });
+      fileList.appendChild(card);
+    }
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', e => {
+      [...e.target.files].forEach(addFileCard);
+      e.target.value = ''; // allow selecting same file again
+    });
+
+    ['dragenter','dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.add('ring'); });
+    });
+    ['dragleave','drop'].forEach(evt => {
+      dropZone.addEventListener(evt, e => { e.preventDefault(); dropZone.classList.remove('ring'); });
+    });
+    dropZone.addEventListener('drop', e => {
+      [...e.dataTransfer.files].forEach(addFileCard);
+    });
+  })();
+  </script>
+</body>
+</html>
